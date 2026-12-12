@@ -584,7 +584,9 @@
 
             /* ===== Erster Bildschirm (GY-024) ===== */
             .start {
+                --edge: clamp(24px, 4vw, 64px);
                 --start-lead: #B3B3B3;
+                --start-shade: linear-gradient(rgba(10,10,10,.8) 0, rgba(10,10,10,0) 130px), linear-gradient(90deg, #0A0A0A 0 16%, rgba(10,10,10,.84) 38%, rgba(10,10,10,.2) 64%, rgba(10,10,10,0));
                 --start-bg: radial-gradient(ellipse 55% 75% at 76% 48%, #2b2b2e 0%, #141415 55%, #0A0A0A 100%);
                 --start-band: linear-gradient(90deg, #0d0d0e, #2a2a2d 14%, #1f1f22 50%, #2a2a2d 86%, #0d0d0e);
                 position: relative;
@@ -596,13 +598,22 @@
             }
             [data-theme="light"] .start {
                 --start-lead: #525252;
+                --start-shade: linear-gradient(90deg, #F4F4F2 0 22%, rgba(244,244,242,.9) 46%, rgba(244,244,242,.72) 76%, rgba(244,244,242,.62));
+                --start-band: linear-gradient(90deg, #a4a4aa, #c6c6cb 14%, #b8b8be 50%, #c6c6cb 86%, #a4a4aa);
                 --start-bg: radial-gradient(ellipse 55% 75% at 76% 48%, #FFFFFF 0%, #F1F1EF 55%, #E7E7E3 100%);
             }
             .start::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 64px; z-index: 3; pointer-events: none; background: linear-gradient(transparent, var(--bg)); }
+            .start-foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 62% 40%; z-index: 0; filter: brightness(1.6) contrast(1.05); }
+            [data-theme="light"] .start-foto { filter: brightness(1.5) contrast(.9); }
+            .start::before { content: ''; position: absolute; inset: 0; z-index: 1; background: var(--start-shade); pointer-events: none; }
+            .header { padding-left: var(--edge, clamp(24px, 4vw, 64px)); padding-right: var(--edge, clamp(24px, 4vw, 64px)); }
             .start-text {
-                position: relative;
+                position: absolute;
                 z-index: 2;
-                padding: clamp(130px, 23vh, 220px) 0 0 max(clamp(24px, 4vw, 64px), calc((100vw - 1400px) / 2));
+                top: 50%;
+                left: 0;
+                transform: translateY(-50%);
+                padding: 0 0 0 var(--edge);
                 width: 62%;
             }
             .start h1 {
@@ -661,13 +672,13 @@
             .uhr {
                 position: absolute;
                 z-index: 1;
-                right: max(clamp(24px, 8vw, 150px), calc((100vw - 1400px) / 2 + 60px));
+                right: clamp(24px, 8vw, 150px);
                 top: 50%;
                 width: clamp(300px, 29vw, 420px);
-                transform: translateY(-46%) rotate(7deg);
+                transform: translateY(-50%) rotate(7deg);
             }
             .uhr .band { position: absolute; left: 50%; width: 74%; transform: translateX(-50%); height: 460px; background: var(--start-band); }
-            .uhr .band.o { bottom: calc(100% - 46px); height: 220px; border-radius: 0 0 40px 40px; -webkit-mask-image: linear-gradient(to top, #000 45%, transparent); mask-image: linear-gradient(to top, #000 45%, transparent); }
+            .uhr .band.o { bottom: calc(100% - 46px); height: 520px; border-radius: 0 0 40px 40px; }
             .uhr .band.u { top: calc(100% - 46px); border-radius: 40px 40px 0 0; }
             .uhr .geh {
                 position: relative;
@@ -682,7 +693,11 @@
             .uhr .taste { position: absolute; right: -5px; top: 52%; width: 7px; height: 88px; border-radius: 0 5px 5px 0; background: #b4b5ba; }
             @media (max-width: 900px) {
                 .start { height: clamp(760px, 100svh, 1100px); }
-                .start-text { width: auto; padding: 100px 24px 0; }
+                .start-text { position: relative; top: auto; left: auto; transform: none; width: auto; padding: 100px var(--edge) 0; }
+                .start::before { background: linear-gradient(#0A0A0A 36%, rgba(10,10,10,.35) 72%); }
+                [data-theme="light"] .start::before { background: linear-gradient(#F4F4F2 36%, rgba(244,244,242,.7) 72%); }
+                .start-foto { inset: auto 0 0 0; height: 64%; object-position: 88% 50%; }
+                .start-link { justify-content: center; }
                 .start h1 { font-size: clamp(2.5rem, 13vw, 4.5rem); }
                 .start-lead { font-size: 1.06rem; margin: 16px 0 22px; max-width: 520px; }
                 .start-cta { flex-direction: column; align-items: stretch; gap: 2px; max-width: 520px; }
@@ -696,8 +711,7 @@
                 .uhr .band.o { display: none; }
             }
             @media (max-width: 700px) {
-                .start-text { padding: 100px 20px 0; }
-                .start-link { justify-content: center; }
+                .start-text { padding-top: 100px; }
                 .uhr { width: 256px; margin-left: -128px; top: 490px; }
                 .uhr .geh { border-radius: 64px; padding: 9px; }
                 .uhr .glas { border-radius: 58px; padding: 16px 14px 18px; }
@@ -707,7 +721,9 @@
             }
             .start-lang { display: flex; align-items: center; gap: 4px; }
             .start-lang a { min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; justify-content: center; color: var(--start-lead-nav, var(--text-secondary)); font-size: 0.9rem; font-weight: 500; text-decoration: none; }
-            .start-lang a[aria-current] { color: var(--text); font-weight: 700; }
+            .start-lang a[aria-current] { color: var(--text); font-weight: 700; text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; }
+            [data-theme="light"] .start-lang a { color: var(--text); }
+            [data-theme="light"] .start-neu { color: #1f1f1f; }
             .header.at-top { background: transparent; border-bottom-color: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; }
             [data-theme="light"] .header.at-top { background: transparent; }
             @media (prefers-reduced-motion: reduce) { .start-btn { transition: none; } }
@@ -2231,6 +2247,7 @@
 
         <!-- Erster Bildschirm -->
         <section class="start" aria-labelledby="start-title">
+            <img class="start-foto" src="../images/hero-hanteln-1280.webp" srcset="../images/hero-hanteln-640.webp 640w, ../images/hero-hanteln-1280.webp 1280w, ../images/hero-hanteln-1920.webp 1920w" sizes="100vw" width="1920" height="1216" alt="" fetchpriority="high" decoding="async">
             <div class="start-text">
                 <h1 id="start-title"><span>Training.</span><span>No Bullshit.</span></h1>
                 <p class="start-lead"><strong>Complete workouts on iPhone and Apple Watch.</strong> Watch training is free. Pro remains a one-time purchase instead of a subscription.</p>
