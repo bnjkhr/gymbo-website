@@ -316,7 +316,7 @@
             }
 
             .btn-theme:hover {
-                background: var(--accent);
+                background: var(--border);
             }
 
             /* Language Switcher */
@@ -381,15 +381,13 @@
 
             /* Hero Section - Sticky with Content Overlay */
             .hero {
-                min-height: 100vh;
                 display: flex;
                 flex-direction: column;
                 align-items: center;
                 justify-content: flex-start;
                 text-align: center;
-                padding: 120px 0 0;
-                position: sticky;
-                top: 0;
+                padding: 40px 0 240px;
+                position: relative;
                 z-index: 1;
                 overflow: hidden;
             }
@@ -582,6 +580,137 @@
                 width: 260px;
                 opacity: 0.9;
             }
+
+
+            /* ===== Erster Bildschirm (GY-024) ===== */
+            .start {
+                --start-lead: #B3B3B3;
+                --start-bg: radial-gradient(ellipse 55% 75% at 76% 48%, #2b2b2e 0%, #141415 55%, #0A0A0A 100%);
+                --start-band: linear-gradient(90deg, #0d0d0e, #2a2a2d 14%, #1f1f22 50%, #2a2a2d 86%, #0d0d0e);
+                position: relative;
+                z-index: 1;
+                height: clamp(700px, 100svh, 1300px);
+                overflow: hidden;
+                background: var(--start-bg);
+                color: var(--text);
+            }
+            [data-theme="light"] .start {
+                --start-lead: #525252;
+                --start-bg: radial-gradient(ellipse 55% 75% at 76% 48%, #FFFFFF 0%, #F1F1EF 55%, #E7E7E3 100%);
+            }
+            .start::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 64px; z-index: 3; pointer-events: none; background: linear-gradient(transparent, var(--bg)); }
+            .start-text {
+                position: relative;
+                z-index: 2;
+                padding: clamp(130px, 23vh, 220px) 0 0 max(clamp(24px, 4vw, 64px), calc((100vw - 1400px) / 2));
+                width: 62%;
+            }
+            .start h1 {
+                font-size: clamp(3rem, 6.9vw, 5.75rem);
+                font-weight: 800;
+                line-height: 0.98;
+                letter-spacing: -0.045em;
+                color: var(--text);
+                hyphens: none;
+                -webkit-hyphens: none;
+            }
+            .start h1 span { display: block; white-space: nowrap; }
+            .start-lead {
+                margin: 28px 0 36px;
+                max-width: 430px;
+                font-size: 1.19rem;
+                line-height: 1.5;
+                color: var(--start-lead);
+            }
+            .start-lead strong { font-weight: 400; }
+            .start-cta { display: flex; align-items: center; gap: 28px; }
+            .start-btn {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                min-height: 62px;
+                padding: 0 34px;
+                border-radius: 16px;
+                background: var(--accent);
+                color: #000;
+                font-size: 1.125rem;
+                font-weight: 700;
+                text-decoration: none;
+                box-shadow: 0 8px 30px var(--accent-glow);
+                transition: transform 0.2s, box-shadow 0.2s;
+            }
+            .start-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 36px var(--accent-glow-strong); }
+            .start-link {
+                display: inline-flex;
+                align-items: center;
+                min-height: 44px;
+                font-weight: 600;
+                color: var(--text);
+                text-decoration: none;
+            }
+            .start-link:hover, .start-neu a:hover { text-decoration: underline; text-underline-offset: 4px; }
+            .start-neu { margin-top: 30px; font-size: 0.9rem; color: var(--start-lead); }
+            .start-neu a { color: var(--text); text-decoration: underline; text-underline-offset: 4px; display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; }
+            .start a:focus-visible,
+            .header a:focus-visible,
+            .header button:focus-visible {
+                outline: 3px solid var(--text);
+                outline-offset: 3px;
+                border-radius: 8px;
+            }
+            .uhr {
+                position: absolute;
+                z-index: 1;
+                right: max(clamp(24px, 8vw, 150px), calc((100vw - 1400px) / 2 + 60px));
+                top: 50%;
+                width: clamp(300px, 29vw, 420px);
+                transform: translateY(-46%) rotate(7deg);
+            }
+            .uhr .band { position: absolute; left: 50%; width: 74%; transform: translateX(-50%); height: 460px; background: var(--start-band); }
+            .uhr .band.o { bottom: calc(100% - 46px); height: 220px; border-radius: 0 0 40px 40px; -webkit-mask-image: linear-gradient(to top, #000 45%, transparent); mask-image: linear-gradient(to top, #000 45%, transparent); }
+            .uhr .band.u { top: calc(100% - 46px); border-radius: 40px 40px 0 0; }
+            .uhr .geh {
+                position: relative;
+                padding: 13px;
+                border-radius: 94px;
+                background: linear-gradient(135deg, #f4f4f6, #b9babf 22%, #dcdde1 50%, #a3a4a9 78%, #ececef);
+                box-shadow: 0 40px 80px rgba(0, 0, 0, 0.55), 0 8px 20px rgba(0, 0, 0, 0.45);
+            }
+            .uhr .glas { background: #000; border-radius: 83px; padding: 24px 22px 26px; }
+            .uhr .glas img { display: block; width: 100%; height: auto; border-radius: 52px; }
+            .uhr .krone { position: absolute; right: -13px; top: 24%; width: 16px; height: 66px; border-radius: 5px 8px 8px 5px; background: repeating-linear-gradient(#e6e7ea 0 2px, #8b8c91 2px 4px); }
+            .uhr .taste { position: absolute; right: -5px; top: 52%; width: 7px; height: 88px; border-radius: 0 5px 5px 0; background: #b4b5ba; }
+            @media (max-width: 900px) {
+                .start { height: clamp(760px, 100svh, 1100px); }
+                .start-text { width: auto; padding: 100px 24px 0; }
+                .start h1 { font-size: clamp(2.5rem, 13vw, 4.5rem); }
+                .start-lead { font-size: 1.06rem; margin: 16px 0 22px; max-width: 520px; }
+                .start-cta { flex-direction: column; align-items: stretch; gap: 2px; max-width: 520px; }
+                .start-neu { display: none; }
+                .uhr { width: 300px; right: auto; left: 50%; margin-left: -150px; top: 540px; transform: rotate(6deg); }
+                .uhr .geh { border-radius: 76px; padding: 11px; }
+                .uhr .glas { border-radius: 68px; padding: 19px 17px 21px; }
+                .uhr .glas img { border-radius: 42px; }
+                .uhr .krone { height: 54px; width: 13px; right: -10px; }
+                .uhr .taste { height: 72px; }
+                .uhr .band.o { display: none; }
+            }
+            @media (max-width: 700px) {
+                .start-text { padding: 100px 20px 0; }
+                .start-link { justify-content: center; }
+                .uhr { width: 256px; margin-left: -128px; top: 490px; }
+                .uhr .geh { border-radius: 64px; padding: 9px; }
+                .uhr .glas { border-radius: 58px; padding: 16px 14px 18px; }
+                .uhr .glas img { border-radius: 36px; }
+                .uhr .krone { height: 46px; width: 12px; right: -9px; }
+                .uhr .taste { height: 60px; }
+            }
+            .start-lang { display: flex; align-items: center; gap: 4px; }
+            .start-lang a { min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; justify-content: center; color: var(--start-lead-nav, var(--text-secondary)); font-size: 0.9rem; font-weight: 500; text-decoration: none; }
+            .start-lang a[aria-current] { color: var(--text); font-weight: 700; }
+            .header.at-top { background: transparent; border-bottom-color: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; }
+            [data-theme="light"] .header.at-top { background: transparent; }
+            @media (prefers-reduced-motion: reduce) { .start-btn { transition: none; } }
 
             /* Features Section - Asymmetric Layout */
             .features-section {
@@ -1860,7 +1989,7 @@
 
                 .hero {
                     min-height: auto;
-                    padding: 100px 0 40px;
+                    padding: 40px 0 240px;
                 }
 
                 .hero h1 {
@@ -2057,11 +2186,10 @@
                 </nav>
             </div>
             <div class="header-actions">
-                <div class="lang-switcher">
-                    <a href="../index.html" class="lang-btn">DE</a>
-                    <a href="index.html" class="lang-btn active">EN</a>
+                <div class="start-lang" lang="en">
+                    <a href="../index.html" hreflang="de" lang="de">DE</a>
+                    <a href="index.html" aria-current="page">EN</a>
                 </div>
-                <a href="/en/go/app-store" class="btn-download" target="_self">App Store</a>
                 <button class="btn-theme" id="themeToggle" aria-label="Toggle theme">
                     <i class="ph ph-moon" id="themeIcon"></i>
                 </button>
@@ -2101,32 +2229,26 @@
             </div>
         </div>
 
-        <main class="main">
-            <!-- Hero -->
-            <section class="hero">
-                <div class="hero-content animate-in">
-                    <!-- Version Announcement Pill -->
-                    <a href="#whats-new-4" class="version-banner-content">
-                        <span class="version-badge">New in 4.0</span>
-                        <span class="version-text">Watch, supersets and circuits</span>
-                        <span class="version-link">Explore</span>
-                    </a>
-                    <h1>Training.<br><span class="highlight">No Bullshit.</span></h1>
-                    <p class="hero-subtitle">
-                        <strong>Complete workouts on iPhone and Apple Watch.</strong><br>Watch training is free. <span style="color: var(--color-purple);">Pro</span> remains a one-time purchase instead of a subscription.
-                    </p>
-                    <div class="hero-cta">
-                        <a href="/en/go/app-store" class="btn-primary" target="_self">
-                            <i class="ph ph-app-store-logo"></i>
-                            Download on App Store
-                        </a>
-                        <a href="#features" class="btn-secondary">
-                            <i class="ph ph-arrow-down"></i>
-                            Discover Features
-                        </a>
-                    </div>
+        <!-- Erster Bildschirm -->
+        <section class="start" aria-labelledby="start-title">
+            <div class="start-text">
+                <h1 id="start-title"><span>Training.</span><span>No Bullshit.</span></h1>
+                <p class="start-lead"><strong>Complete workouts on iPhone and Apple Watch.</strong> Watch training is free. Pro remains a one-time purchase instead of a subscription.</p>
+                <div class="start-cta">
+                    <a href="/en/go/app-store" class="start-btn" target="_self">Download on App Store</a>
+                    <a href="#features" class="start-link">Discover Features</a>
                 </div>
+                <p class="start-neu">New in 4.0: Watch, supersets and circuits. <a href="#whats-new-4">Explore</a></p>
+            </div>
+            <div class="uhr">
+                <div class="band o"></div><div class="band u"></div><div class="krone"></div><div class="taste"></div>
+                <div class="geh"><div class="glas"><img src="../screenshots/watch-satzpause-en.webp" width="416" height="496" fetchpriority="high" decoding="async" alt="GymBo on Apple Watch: rest timer 1:08, set 2, 90 kg, 13 reps"></div></div>
+            </div>
+        </section>
 
+        <main class="main">
+            <!-- Bisheriges Gerätebild -->
+            <section class="hero">
                 <!-- Floating Devices -->
                 <div class="hero-devices">
                     <div class="hero-device hero-device-left" data-speed="0.15">
@@ -2546,46 +2668,13 @@
                 }
             });
 
-            // Hero Parallax Effect
-            const heroDevices = document.querySelectorAll('.hero-device');
-            let ticking = false;
-
-            function updateParallax() {
-                const scrollY = window.scrollY;
-                const heroHeight = window.innerHeight;
-
-                // Only apply parallax while in hero section
-                if (scrollY < heroHeight * 1.5) {
-                    heroDevices.forEach(device => {
-                        const speed = parseFloat(device.dataset.speed) || 0.5;
-                        const yOffset = scrollY * speed;
-
-                        // Get the base transform from the element's class
-                        const isCenter = device.classList.contains('hero-device-center');
-                        const isLeft = device.classList.contains('hero-device-left');
-                        const isRight = device.classList.contains('hero-device-right');
-
-                        let baseTransform = '';
-                        if (isCenter) {
-                            baseTransform = `translateX(-50%) perspective(1000px) rotateX(5deg)`;
-                        } else if (isLeft) {
-                            baseTransform = `translateX(-180%) perspective(1000px) rotateY(15deg) rotateX(5deg) scale(0.85)`;
-                        } else if (isRight) {
-                            baseTransform = `translateX(80%) perspective(1000px) rotateY(-15deg) rotateX(5deg) scale(0.85)`;
-                        }
-
-                        device.style.transform = `${baseTransform} translateY(${yOffset}px)`;
-                    });
-                }
-                ticking = false;
-            }
-
-            window.addEventListener('scroll', () => {
-                if (!ticking) {
-                    requestAnimationFrame(updateParallax);
-                    ticking = true;
-                }
-            });
+            // Kopfzeile: oben transparent, beim Scrollen mit Hintergrund
+            (function () {
+                var header = document.querySelector('.header');
+                function update() { header.classList.toggle('at-top', window.scrollY < 8); }
+                window.addEventListener('scroll', update, { passive: true });
+                update();
+            })();
 
             // Smooth scroll
             document.querySelectorAll('a[href^="#"]').forEach(anchor => {
